@@ -1,0 +1,30 @@
+name: Akhil reel render
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.ref == 'refs/heads/akhil/reel-render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install renderer
+        run: npm install -g hyperframes@0.9.103
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Render
+        working-directory: akhil-reels
+        run: hyperframes render -c ./video.html -o output.mp4
+      - name: Verify output
+        working-directory: akhil-reels
+        run: ffprobe -v error -show_streams -show_format output.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: akhil-reel-mp4
+          path: akhil-reels/output.mp4
+          retention-days: 3
