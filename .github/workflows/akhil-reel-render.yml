@@ -6,6 +6,7 @@ on:
         description: Composition to render
         type: choice
         options:
+          - earth-preview.html
           - cable-3d.html
           - video.html
         default: cable-3d.html
