@@ -1,0 +1,44 @@
+name: Akhil cinematic production
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  production:
+    if: github.ref == 'refs/heads/akhil/reel-render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check production inputs
+        working-directory: akhil-reels
+        run: |
+          test -s production.html || { echo 'Missing story composition production.html'; exit 1; }
+          test -s audio.json || { echo 'Missing audio manifest'; exit 1; }
+          test -s words.json || { echo 'Missing reviewed Telugu word timings'; exit 1; }
+          python -m json.tool words.json > /dev/null
+      - name: Install renderer and FFmpeg
+        run: |
+          npm install -g hyperframes@0.9.103
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Mix narration and sound
+        working-directory: akhil-reels
+        run: python tools/mix_audio.py audio.json mixed.wav
+      - name: Render story visuals
+        working-directory: akhil-reels
+        run: hyperframes render -c ./production.html -o silent.mp4
+      - name: Finalize and validate
+        working-directory: akhil-reels
+        run: python tools/finalize.py silent.mp4 mixed.wav final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: akhil-cinematic-mp4
+          path: akhil-reels/final.mp4
+          retention-days: 3
