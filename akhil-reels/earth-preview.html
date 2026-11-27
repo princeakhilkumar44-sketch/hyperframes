@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#020812}#root{position:relative;width:1080px;height:1920px;overflow:hidden}canvas{position:absolute;inset:0}.label{position:absolute;bottom:280px;width:100%;text-align:center;color:white;font: bold 56px Arial}.brand{position:absolute;top:96px;left:72px;color:white;opacity:.35;font:34px Arial}</style></head><body><div id="root" data-composition-id="earth-preview" data-width="1080" data-height="1920" data-start="0" data-duration="12"><canvas id="canvas"></canvas><div class="brand">@akhilxfiles</div><div class="label">GLOBAL CONNECTIVITY</div></div><script type="module">
+import {THREE,studio,globe,route,geoPoint,smooth,bindSeek} from './lib/cinematic3d.js';
+import {locationMarker} from './lib/geography.js';
+window.__hf=window.__hf||{};window.__hf.buildReady=window.__hf.buildReady||{};
+window.__hf.buildReady.earth=(async()=>{
+const s=studio(document.querySelector('canvas'),{background:0x020812});
+const texture=await new THREE.TextureLoader().loadAsync('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg');
+const earth=globe(texture,3);s.scene.add(earth);
+const a=[19.076,72.8777],b=[1.3521,103.8198];const path=route(a,b,{radius:3,height:.45});s.scene.add(path.group);
+const p=locationMarker(...a),q=locationMarker(...b);s.scene.add(p.group,q.group);
+const positions=[];for(let i=0;i<1000;i++){const y=Math.sin(i*127.1),ang=i*2.39996,r=Math.sqrt(1-y*y)*45;positions.push(r*Math.cos(ang),45*y,r*Math.sin(ang))}
+const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));s.scene.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0x9ab9dd,size:.045})));
+bindSeek(t=>{const k=smooth(t/6);const pos=geoPoint(12,55+35*k,15-3*k);s.camera.position.copy(pos);s.camera.lookAt(0,0,0);path.seek(smooth((t-3)/6));p.seek(t);q.seek(t+.5);s.render()});
+})();
+</script></body></html>
