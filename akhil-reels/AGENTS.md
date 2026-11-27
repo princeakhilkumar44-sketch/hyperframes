@@ -1,0 +1,8 @@
+# Akhil X Files production standard
+Build story-specific cinematic 3D explainers, vertical 1080x1920 at 30 fps. Never substitute static image zooms for required object motion.
+## Visuals
+Use Three.js deterministic hf-seek rendering. Prefer licensed detailed GLTF models and PBR base color, roughness, metalness, normal maps; record asset provenance. Use realistic scale, contact shadows, cinematic key/fill/rim lighting, atmospheric depth and intentional camera framing. For mechanisms animate cutaways, exploded layers and moving components. For geographic narration use textured 3D Earth, verified country boundaries, accurate location markers, animated arrows and routes, and camera transitions to country-level maps. Do not invent geographic routes or boundaries. Use human models and articulated motion when the story calls for them.
+## Audio and captions
+Original Telugu script and supplied narration are authoritative. Transcribe and align words against audio; manually review uncertain timings and spelling. Never fabricate word timings. Use Noto Sans Telugu with shaping, white captions and yellow active word, safe margins and readable line breaks. Scene boundaries follow spoken meaning. Mix licensed low-volume music and relevant SFX without masking narration. Logo 85% opacity and adjacent @akhilxfiles 35% opacity. Do not publish private assets to public repository without permission.
+## Render acceptance
+Check actual MP4 with ffprobe, sample frames at every scene boundary and intermediate times, review entire audio and captions, verify no black frames, clipping, incorrect maps, missing assets or desync. Correct failures before declaring final. Distinguish prototype from finished production. Do not promise reference-equivalent realism before inspection.
