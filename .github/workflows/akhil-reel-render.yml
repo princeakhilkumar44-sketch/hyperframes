@@ -1,6 +1,14 @@
 name: Akhil reel render
 on:
   workflow_dispatch:
+    inputs:
+      composition:
+        description: Composition to render
+        type: choice
+        options:
+          - cable-3d.html
+          - video.html
+        default: cable-3d.html
 permissions:
   contents: read
 jobs:
@@ -19,7 +27,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Render
         working-directory: akhil-reels
-        run: hyperframes render -c ./video.html -o output.mp4
+        run: hyperframes render -c "./$COMPOSITION" -o output.mp4
+        env:
+          COMPOSITION: ${{ inputs.composition }}
       - name: Verify output
         working-directory: akhil-reels
         run: ffprobe -v error -show_streams -show_format output.mp4
