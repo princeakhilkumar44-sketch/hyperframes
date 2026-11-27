@@ -1,0 +1,6 @@
+<!doctype html><html lang="te"><head><meta charset="utf-8"><style>body{margin:0;background:#071923}#root{position:relative;width:1080px;height:1920px;overflow:hidden}canvas{position:absolute;inset:0}</style></head><body><div id="root" data-composition-id="production" data-start="0" data-duration="53.394" data-width="1080" data-height="1920" data-fps="30"><canvas id="view"></canvas><div id="captions"></div></div><script type="module">
+import {production} from './lib/production.js';
+import {buildScenes} from './lib/underwater-scenes.js';
+const words=await fetch('./words.json').then(r=>{if(!r.ok)throw Error('Missing captions');return r.json()});
+await production({root:document.querySelector('#root'),canvas:document.querySelector('#view'),captionLayer:document.querySelector('#captions'),words,fontUrl:'https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-telugu@5.2.5/files/noto-sans-telugu-telugu-800-normal.woff2',logoUrl:'./assets/logo.png',duration:53.394,buildScenes});
+</script></body></html>
